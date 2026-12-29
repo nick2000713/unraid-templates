@@ -1,0 +1,52 @@
+<Container version="2">
+  <Name>MediaPG</Name>
+  <Repository>ghcr.io/nick2000713/mediapg:latest</Repository>
+  <Registry>https://github.com/nick2000713/MediaPG/pkgs/container/mediapg</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/nick2000713/MediaPG/issues</Support>
+  <Project>https://github.com/nick2000713/MediaPG</Project>
+  <ReadMe>https://github.com/nick2000713/MediaPG#readme</ReadMe>
+  <Overview>MediaPG collects the history of your media server in one PostgreSQL database, so you can analyse it with Grafana or your own SQL. It reads Plex, Tautulli, Tdarr, Seerr (Overseerr, Jellyseerr), Sonarr, Radarr and Lidarr. It gives every person one name across all services and fills the gaps in your Tautulli history with data from Plex. Three Grafana dashboards are included in the project. You need a PostgreSQL server with an empty database. Everything else can be set up in the web interface.</Overview>
+  <Category>MediaApp:Other Tools:Utilities</Category>
+  <Icon>https://raw.githubusercontent.com/nick2000713/MediaPG/main/assets/icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/nick2000713/MediaPG/main/docs/images/overview.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/nick2000713/MediaPG/main/docs/images/dashboard-playback.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/nick2000713/MediaPG/main/docs/images/dashboard-requests.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/nick2000713/MediaPG/main/docs/images/dashboard-tdarr.png</Screenshot>
+  <License>MIT</License>
+  <ExtraSearchTerms>plex tautulli tdarr seerr overseerr jellyseerr sonarr radarr lidarr postgres postgresql grafana statistics history varken</ExtraSearchTerms>
+  <Requires>A PostgreSQL server with an empty database for MediaPG and a user that owns it.</Requires>
+  <WebUI>https://[IP]:[PORT:8080]</WebUI>
+  <ExtraParams>--user 99:100</ExtraParams>
+
+  <Config Name="Web interface" Target="8080" Default="8080" Mode="tcp" Description="Port for the web interface. It uses HTTPS with its own certificate, so your browser shows a warning the first time." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Data" Target="/var/lib/mediapg" Default="/mnt/user/appdata/mediapg" Mode="rw" Description="HTTPS certificate and temporary files. Your history is stored in PostgreSQL, not here." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Database URL" Target="DATABASE_URL" Default="" Mode="" Description="Address of your PostgreSQL database: postgresql://USER:PASSWORD@SERVER-IP:5432/DATABASE" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Web password" Target="WEB_PASSWORD" Default="" Mode="" Description="Password for the web interface, at least 8 characters. If you leave it empty, everyone in your network can read everything and nobody can change anything." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Encryption key" Target="SECRET_ENCRYPTION_KEY" Default="" Mode="" Description="Lets you save API keys in the web interface, encrypted. Create one in the Unraid terminal with: openssl rand -base64 32" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Tautulli folder" Target="/tautulli" Default="" Mode="ro" Description="Appdata folder of Tautulli, for example /mnt/user/appdata/tautulli. MediaPG imports the whole history from it and never changes it. Leave it empty if you do not use Tautulli." Type="Path" Display="always" Required="false" Mask="false"/>
+
+  <Config Name="Server address" Target="WEB_TLS_HOST" Default="" Mode="" Description="IP address or name you open MediaPG with. It is written into the HTTPS certificate." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Plex URL" Target="PLEX_URL" Default="" Mode="" Description="For example http://SERVER-IP:32400. All service addresses can also be set later in the web interface." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Plex token" Target="PLEX_TOKEN" Default="" Mode="" Description="Token of the Plex server owner." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Tautulli URL" Target="TAUTULLI_URL" Default="" Mode="" Description="For example http://SERVER-IP:8181" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Tautulli API key" Target="TAUTULLI_API_KEY" Default="" Mode="" Description="In Tautulli under Settings, Web Interface." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Tdarr URL" Target="TDARR_URL" Default="" Mode="" Description="For example http://SERVER-IP:8266" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Tdarr API key" Target="TDARR_API_KEY" Default="" Mode="" Description="Only needed if sign-in is switched on in Tdarr." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Tdarr job reports" Target="/tdarr-reports" Default="" Mode="ro" Description="JobReports folder of Tdarr, to keep the complete reports." Type="Path" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Seerr URL" Target="SEERR_URL" Default="" Mode="" Description="Overseerr, Jellyseerr or Seerr, for example http://SERVER-IP:5055" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Seerr API key" Target="SEERR_API_KEY" Default="" Mode="" Description="In Seerr under Settings, General." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Sonarr URL" Target="SONARR_URL" Default="" Mode="" Description="For example http://SERVER-IP:8989" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Sonarr API key" Target="SONARR_API_KEY" Default="" Mode="" Description="In Sonarr under Settings, General." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Radarr URL" Target="RADARR_URL" Default="" Mode="" Description="For example http://SERVER-IP:7878" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Radarr API key" Target="RADARR_API_KEY" Default="" Mode="" Description="In Radarr under Settings, General." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Lidarr URL" Target="LIDARR_URL" Default="" Mode="" Description="For example http://SERVER-IP:8686" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Lidarr API key" Target="LIDARR_API_KEY" Default="" Mode="" Description="In Lidarr under Settings, General." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Sign-in" Target="WEB_AUTH" Default="|none" Mode="" Description="Choose none to switch sign-in off. Everyone who can open MediaPG can then change everything, so only use it behind a VPN or a proxy that checks who you are. It cannot be combined with a web password." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OIDC issuer" Target="OIDC_ISSUER" Default="" Mode="" Description="Optional sign-in with Pocket ID, Authentik or another OpenID Connect provider." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OIDC public URL" Target="OIDC_PUBLIC_URL" Default="" Mode="" Description="HTTPS address of MediaPG in your browser." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OIDC client ID" Target="OIDC_CLIENT_ID" Default="" Mode="" Description="Client ID from your provider." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="OIDC client secret" Target="OIDC_CLIENT_SECRET" Default="" Mode="" Description="Client secret from your provider." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+</Container>
